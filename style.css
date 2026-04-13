@@ -195,6 +195,9 @@ nav#navbar.scrolled {
   gap: 14px;
   color: #fff;
   text-decoration: none;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
 }
 nav#navbar.scrolled .nav-brand {
   color: var(--color-text);
@@ -217,11 +220,16 @@ nav#navbar.scrolled .nav-brand {
   display: flex;
   flex-direction: column;
   line-height: 1.25;
+  min-width: 0;
+  overflow: hidden;
 }
 .nav-school-name {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .nav-arabic-tagline {
   font-size: 0.78rem;
@@ -301,8 +309,20 @@ nav#navbar.scrolled .nav-toggle span {
 }
 
 @media (max-width: 767px) {
+  .nav-inner {
+    padding: 0 16px;
+  }
+  .nav-brand {
+    gap: 10px;
+  }
+  .nav-logo {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
   .nav-toggle {
     display: flex;
+    flex-shrink: 0;
   }
   .nav-menu {
     display: none;
@@ -328,7 +348,10 @@ nav#navbar.scrolled .nav-toggle span {
     color: var(--color-primary);
   }
   .nav-school-name {
-    font-size: 0.88rem;
+    font-size: 0.85rem;
+  }
+  .nav-arabic-tagline {
+    display: none;
   }
 }
 
@@ -988,9 +1011,9 @@ nav#navbar.scrolled .nav-toggle span {
 }
 .asatidz-photo {
   width: 100%;
-  aspect-ratio: 1/1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: top;
+  object-position: top center;
 }
 .asatidz-body {
   padding: 16px;
@@ -1915,8 +1938,22 @@ footer {
   .section {
     padding: 60px 0;
   }
+  .container {
+    padding: 0 16px;
+  }
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .stat-card {
+    padding: 22px 14px;
+  }
+  .stat-number {
+    font-size: 2.2rem;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
   }
   .programs-grid-2col {
     grid-template-columns: 1fr;
@@ -1934,7 +1971,11 @@ footer {
     grid-template-columns: 1fr;
   }
   .tab-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .tab-card {
+    padding: 18px 14px;
   }
   .gallery-grid {
     columns: 2;
@@ -1950,6 +1991,16 @@ footer {
   }
   .asatidz-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .asatidz-photo {
+    aspect-ratio: 1 / 1;
+  }
+  .asatidz-body {
+    padding: 12px;
+  }
+  .asatidz-name {
+    font-size: 0.85rem;
   }
 }
 @media (max-width: 480px) {
