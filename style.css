@@ -26,6 +26,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  width: 100%;
 }
 body {
   font-family: var(--font-body);
@@ -33,6 +35,8 @@ body {
   background: var(--color-bg);
   line-height: 1.8;
   overflow-x: hidden;
+  width: 100%;
+  position: relative;
 }
 img {
   max-width: 100%;
@@ -308,18 +312,8 @@ nav#navbar.scrolled .nav-toggle span {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 767px) {
-  .nav-inner {
-    padding: 0 16px;
-  }
-  .nav-brand {
-    gap: 10px;
-  }
-  .nav-logo {
-    width: 40px;
-    height: 40px;
-    font-size: 0.9rem;
-  }
+/* Navbar: aktifkan hamburger sejak tablet (≤1023px) karena 9 menu items + brand overflow di tablet */
+@media (max-width: 1023px) {
   .nav-toggle {
     display: flex;
     flex-shrink: 0;
@@ -346,6 +340,20 @@ nav#navbar.scrolled .nav-toggle span {
   .nav-menu a:hover,
   .nav-menu a.active {
     color: var(--color-primary);
+  }
+}
+
+@media (max-width: 767px) {
+  .nav-inner {
+    padding: 0 16px;
+  }
+  .nav-brand {
+    gap: 10px;
+  }
+  .nav-logo {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
   }
   .nav-school-name {
     font-size: 0.85rem;
@@ -1932,6 +1940,10 @@ footer {
   }
   .kontak-grid {
     grid-template-columns: 1fr;
+  }
+  .hero-ornament-left,
+  .hero-ornament-right {
+    display: none;
   }
 }
 @media (max-width: 767px) {
